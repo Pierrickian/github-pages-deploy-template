@@ -39,6 +39,10 @@ The starter is intentionally **disabled by default**. See [Cloudflare setup](clo
 
 The browser listens for `{type:"config",snapshot:{version,state}}` messages. The `state` object accepts `message`, `color`, and `size` in the reference implementation. A custom game may extend the schema deliberately. Public GitHub Pages code never contains privileged write credentials.
 
+## IA Games Studio — reusable components (experimental)
+
+The first tiny library is available at [studio/README.md](studio/README.md) with a [live-demo page](studio/demo.html). It supports headings, paragraphs and action buttons defined as structured data, with runtime updates and **no embedded agent**. It is intentionally separate from the optional Cloudflare live infrastructure and does not change the default homepage.
+
 ## Scope
 GitHub Pages deploys static files from the repository root, no build step. For React/Vite or other compiled apps, adapt the workflow to build and upload its output directory.
 
