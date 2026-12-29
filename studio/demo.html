@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA Games Studio — bibliothèques v0</title>
+  <style>
+    :root{font:16px/1.5 system-ui;color-scheme:dark;background:#121a2a;color:#f7fafc}
+    body{max-width:680px;margin:2.5rem auto;padding:0 1rem}
+    .canvas{padding:1.5rem;border:1px solid #53627a;border-radius:1rem;background:#1a293e}
+    button{background:#5ad8b3;color:#0b2830;border:0;border-radius:.5rem;padding:.7rem 1rem;font:inherit;cursor:pointer;margin:.25rem .4rem .25rem 0}
+    p{max-width:60ch}#status{color:#b6cadd;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <h1>IA Games Studio · Bibliothèque 0</h1>
+  <p>Premier module générique : titres, textes et boutons, pilotés par des données JSON et des actions explicites.</p>
+  <div id="canvas" class="canvas"></div>
+  <p id="status" role="status">Prêt.</p>
+  <script type="module">
+    import { renderScene, availableComponents } from "./core.js";
+    import "./components.js";
+    const canvas = document.querySelector("#canvas");
+    const status = document.querySelector("#status");
+    let clicks = 0;
+    const scene = {
+      components: [
+        { type:"heading", text:"Créer en direct", level:2 },
+        { type:"paragraph", text:"La scène est une liste de composants. Un futur MCP pourra remplacer ces données sans changer le code de l'interface." },
+        { type:"button", text:"Essayer une action", action:"test" },
+        { type:"button", text:"Changer le texte", action:"edit" }
+      ]
+    };
+    const actions = {
+      test: () => { clicks++; status.textContent = "Action exécutée : " + clicks; },
+      edit: () => {
+        scene.components[1].text = "Texte modifié pendant l'exécution, sans rechargement !";
+        renderScene(canvas, scene, actions);
+        status.textContent = "Scène mise à jour.";
+      }
+    };
+    renderScene(canvas, scene, actions);
+    console.info("Components", availableComponents());
+  </script>
+</body>
+</html>
