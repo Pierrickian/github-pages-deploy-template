@@ -10,12 +10,32 @@
     body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #111827; color: #f9fafb; }
     main { padding: 2rem; text-align: center; }
     a { color: #93c5fd; }
+    #live-state { font-size: .9rem; color: #a7b6c8; }
   </style>
 </head>
 <body>
   <main>
     <h1>Project ready</h1>
     <p>Replace this page with your game, website or prototype.</p>
+    <p id="live-state" role="status">Live mode optional · disabled</p>
   </main>
+  <script type="module">
+    import { liveConfig } from "./live/config.js";
+    import { createLiveClient } from "./live/client.js";
+    if (liveConfig.enabled) {
+      const indicator = document.querySelector("#live-state");
+      const client = createLiveClient({
+        ...liveConfig,
+        onStatus: (status) => { indicator.textContent = "Live · " + status; },
+        onUpdate: (state, version) => {
+          // Replace with actual gameplay/UI updates in your own project.
+          indicator.textContent = "Live · version " + version;
+          console.info("Live state updated", state);
+        },
+      });
+      client.start();
+      window.addEventListener("pagehide", () => client.stop(), { once: true });
+    }
+  </script>
 </body>
 </html>
